@@ -7,6 +7,7 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,7 +45,7 @@ Route::get('question', [QuestionController::class, 'index'])
 		->name('question.index');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
-		->name('dashboard.index');
+		->name('dashboard');
 
 Route::resource('pelanggan', PelangganController::class);
 Route::resource('user', UserController::class);
@@ -52,3 +53,14 @@ Route::resource('user', UserController::class);
 //Route::get('/pelanggan/create', [PelangganController::class, 'create']);
 
 //Route::post('/pelanggan', [PelangganController::class, 'store']);
+
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('auth.logout');
+
+ // Route::get('auth/logout', [AuthController::class,'logout'])->name('logout');
+
+ // Sesudah
+Route::post('/auth/logout', [AuthController::class, 'logout'])->name('logout');
