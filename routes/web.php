@@ -44,11 +44,20 @@ Route::post('question/store', [QuestionController::class, 'store'])
 Route::get('question', [QuestionController::class, 'index'])
 		->name('question.index');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])
-		->name('dashboard');
+Route::group(['middleware' => ['checkislogin']], function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+});
 
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('user', UserController::class);
+Route::middleware(['auth'])->group(function () {
+    Route::middleware(['checkrole:Super Admin'])->group(function () {
+        Route::resource('user', UserController::class);
+    });
+
+    Route::middleware(['checkrole:Super Admin,Mitra'])->group(function () {
+        Route::resource('pelanggan', PelangganController::class);
+    });
+});
 
 //Route::get('/pelanggan/create', [PelangganController::class, 'create']);
 
