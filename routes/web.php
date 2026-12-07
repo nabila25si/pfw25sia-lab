@@ -73,3 +73,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
  // Sesudah
 Route::post('/auth/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get('/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');
